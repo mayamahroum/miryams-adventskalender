@@ -2,48 +2,29 @@
 
 Mobile advent calendar: one Spotify song per day (1–24 December 2026).
 
-## Live
+## Live link (share with her)
 
-After deploy, share the Vercel URL with her.
+**https://mayamahroum.github.io/cozy-december-songs-f65930/**
+
+Free GitHub Pages — stays up through (and after) Dec 24.
+
+Local preview: open `index.html` via any static server, e.g. `python3 -m http.server 8765` in this folder → http://127.0.0.1:8765/
 
 ## Add your 24 songs
 
 Edit `songs.js`:
 
-1. Find each track on Spotify → Share → Copy link  
-   Example: `https://open.spotify.com/track/XXXXXXXX`
-2. Put `XXXXXXXX` in `spotifyId`
-3. Optional: set `title` and a short `note` (memory / dedication)
-4. Set `PREVIEW_AS_DAY` to `null` before she uses it for real
-5. Redeploy (or push to GitHub if connected to Vercel)
+1. Spotify → Share → Copy link → take the ID after `/track/`
+2. Fill `spotifyId`, `title`, optional `note` for each day
+3. Set `PREVIEW_AS_DAY` to `null` before she uses it for real
+4. Commit & push to update the live site:
 
-```js
-export const PREVIEW_AS_DAY = null; // important for real December
-
-export const songs = [
-  { day: 1, spotifyId: "abc123", title: "Song name", note: "Remember this?" },
-  // …
-];
+```bash
+cd sister-advent
+git add songs.js && git commit -m "Add real advent songs" && git push
 ```
 
 ### Preview / testing
 
-- `PREVIEW_AS_DAY = 1` in `songs.js` pretends today is Dec 1  
+- `PREVIEW_AS_DAY = 1` pretends today is Dec 1 (currently on)
 - Or open `?day=11` to pretend it’s Dec 11
-
-## Local preview
-
-```bash
-cd sister-advent
-npx --yes serve .
-```
-
-Then open the URL on your phone (same Wi‑Fi) or browser DevTools mobile view.
-
-## Deploy (Vercel, free)
-
-```bash
-npx vercel --yes
-```
-
-Or drag the folder into [vercel.com/new](https://vercel.com/new).
