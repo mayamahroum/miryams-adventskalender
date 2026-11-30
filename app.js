@@ -4,10 +4,10 @@ import {
   PREVIEW_AS_DAY,
   PREVIEW_UNLOCK_ALL,
   WELCOME,
-} from "./songs.v19.js";
-import { tiles } from "./tiles.v19.js";
+} from "./songs.v20.js";
+import { tiles } from "./tiles.v20.js";
 
-const STORAGE_KEY = `sister-advent-opened-${ADVENT_YEAR}`;
+const STORAGE_KEY = `sister-advent-opened-${ADVENT_YEAR}-v2`;
 const WELCOME_SEEN_KEY = `miri-advent-welcome-seen-${ADVENT_YEAR}`;
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -241,13 +241,16 @@ function renderDoors() {
     }
 
     if (tile.src) {
+      const wrap = document.createElement("span");
+      wrap.className = "door__media";
       const img = document.createElement("img");
       img.className = "door__img";
       img.src = tile.src;
       img.alt = "";
       img.loading = "eager";
       img.draggable = false;
-      btn.appendChild(img);
+      wrap.appendChild(img);
+      btn.appendChild(wrap);
     } else {
       const ph = document.createElement("span");
       ph.className = "door__ph";
