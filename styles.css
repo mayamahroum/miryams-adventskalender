@@ -222,6 +222,8 @@ img {
   font: inherit;
   color: var(--ink);
   -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+  border-radius: 0.2rem;
 }
 
 .door:focus-visible {
@@ -240,6 +242,38 @@ img {
   margin-inline: auto;
   border: var(--border) solid var(--ink);
   background: var(--pink);
+  transform-origin: center;
+  transition: filter 0.45s ease, transform 0.45s ease;
+}
+
+/* Mystery blur until the day is opened */
+.door--blurred .door__img {
+  filter: blur(16px) brightness(1.05) saturate(1.15);
+  transform: scale(1.08);
+}
+
+.door--revealing .door__img {
+  animation: door-reveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.door--revealed .door__img {
+  filter: none;
+  transform: none;
+}
+
+@keyframes door-reveal {
+  0% {
+    filter: blur(16px) brightness(1.05) saturate(1.15);
+    transform: scale(1.08);
+  }
+  60% {
+    filter: blur(4px) brightness(1.02);
+    transform: scale(1.02);
+  }
+  100% {
+    filter: blur(0) brightness(1);
+    transform: scale(1);
+  }
 }
 
 .door--empty .door__ph {

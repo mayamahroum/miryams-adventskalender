@@ -126,8 +126,7 @@ export const songs = [
   },
   {
     day: 14,
-    title: "Give a Little Love",
-    note: "Wired as Noah & The Whale for now — tell me if you meant another version.",
+    title: "Noah & The Whale — Give a Little Love",
     type: "link",
     url: "https://open.spotify.com/search/Give%20a%20Little%20Love%20Noah%20and%20the%20Whale",
     cta: "Open on Spotify",

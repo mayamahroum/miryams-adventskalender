@@ -4,8 +4,8 @@ import {
   PREVIEW_AS_DAY,
   PREVIEW_UNLOCK_ALL,
   WELCOME,
-} from "./songs.v18.js";
-import { tiles } from "./tiles.v18.js";
+} from "./songs.v19.js";
+import { tiles } from "./tiles.v19.js";
 
 const STORAGE_KEY = `sister-advent-opened-${ADVENT_YEAR}`;
 const WELCOME_SEEN_KEY = `miri-advent-welcome-seen-${ADVENT_YEAR}`;
@@ -223,6 +223,7 @@ function renderDoors() {
     const state = doorState(day, today);
     const tile = tileFor(day);
     const unlocked = state !== "locked";
+    const isRevealed = opened.has(day);
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "door";
@@ -233,7 +234,11 @@ function renderDoors() {
     if (!tile.src) btn.classList.add("door--empty");
     if (!unlocked) btn.classList.add("door--locked");
     else if (state === "today") btn.classList.add("door--today");
-    if (unlocked) btn.classList.add("door--opened");
+    if (isRevealed) {
+      btn.classList.add("door--revealed", "door--opened");
+    } else {
+      btn.classList.add("door--blurred");
+    }
 
     if (tile.src) {
       const img = document.createElement("img");
@@ -297,7 +302,14 @@ function onDoorClick(day, btn, state) {
   saveOpened(opened);
 
   if (firstOpen) {
-    btn.classList.add("door--pop", "door--opened");
+    btn.classList.remove("door--blurred");
+    btn.classList.add("door--revealing", "door--opened");
+    window.setTimeout(() => {
+      btn.classList.remove("door--revealing");
+      btn.classList.add("door--revealed");
+      openSheet(day);
+    }, 580);
+    return;
   }
 
   openSheet(day);
