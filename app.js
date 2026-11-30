@@ -2,14 +2,14 @@ import { songs, ADVENT_YEAR, PREVIEW_AS_DAY } from "./songs.js";
 
 const STORAGE_KEY = `sister-advent-opened-${ADVENT_YEAR}`;
 const DOOR_ICONS = [
-  "door-gift",
-  "door-cocoa",
-  "door-tree",
-  "door-cookie",
-  "door-star",
-  "door-wreath",
-  "door-mitten",
-  "door-candle",
+  "sticker-heart",
+  "sticker-star",
+  "sticker-fish",
+  "sticker-shell",
+  "sticker-flower",
+  "sticker-sun",
+  "sticker-bow",
+  "sticker-moon",
 ];
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -39,7 +39,10 @@ function berlinParts(date = new Date()) {
     hour12: false,
   });
   const parts = Object.fromEntries(
-    fmt.formatToParts(date).filter((p) => p.type !== "literal").map((p) => [p.type, p.value])
+    fmt
+      .formatToParts(date)
+      .filter((p) => p.type !== "literal")
+      .map((p) => [p.type, p.value])
   );
   return {
     year: Number(parts.year),
@@ -51,7 +54,6 @@ function berlinParts(date = new Date()) {
   };
 }
 
-/** Effective "today" for unlock logic (supports PREVIEW_AS_DAY). */
 function getEffectiveToday() {
   const params = new URLSearchParams(location.search);
   const qDay = params.get("day");
@@ -69,7 +71,6 @@ function getEffectiveToday() {
 }
 
 function doorState(dayNum, today) {
-  // Before advent year December, or wrong year: all locked unless preview
   if (today.year < ADVENT_YEAR) return "locked";
   if (today.year > ADVENT_YEAR) return "past";
   if (today.month < 12) return "locked";
@@ -90,7 +91,10 @@ function loadOpened() {
 }
 
 function saveOpened(set) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify([...set].sort((a, b) => a - b)));
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify([...set].sort((a, b) => a - b))
+  );
 }
 
 let opened = loadOpened();
@@ -115,20 +119,38 @@ function showToast(msg) {
 function formatBadge(today) {
   const months = [
     "",
-    "Jan",
-    "Feb",
-    "Mär",
-    "Apr",
-    "Mai",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Okt",
-    "Nov",
-    "Dez",
+    "jan",
+    "feb",
+    "mär",
+    "apr",
+    "mai",
+    "jun",
+    "jul",
+    "aug",
+    "sep",
+    "okt",
+    "nov",
+    "dez",
   ];
   return `${today.day}. ${months[today.month]}`;
+}
+
+function berlinWallTimeToUtc(year, month, day, hour, minute, second) {
+  let guess = Date.UTC(year, month - 1, day, hour, minute, second);
+  for (let i = 0; i < 3; i++) {
+    const p = berlinParts(new Date(guess));
+    const asUtc = Date.UTC(
+      p.year,
+      p.month - 1,
+      p.day,
+      p.hour,
+      p.minute,
+      p.second
+    );
+    const wanted = Date.UTC(year, month - 1, day, hour, minute, second);
+    guess += wanted - asUtc;
+  }
+  return guess;
 }
 
 function updateCountdown() {
@@ -136,19 +158,12 @@ function updateCountdown() {
   const todayEff = getEffectiveToday();
   const b = berlinParts();
 
-  // Days left until Dec 24 (calendar days in advent year)
-  let dayDiff = 24 - todayEff.day;
-  if (todayEff.year < ADVENT_YEAR || (todayEff.year === ADVENT_YEAR && todayEff.month < 12)) {
-    // Before December of advent year — rough: from "now" Berlin calendar
-    if (todayEff.year === ADVENT_YEAR && todayEff.month === 11) {
-      dayDiff = 24 - 0; // still show full stretch; refine via real clock below
-    }
-  }
-
-  // Precise remaining time to Dec 24 18:00 Europe/Berlin
   const endUtc = berlinWallTimeToUtc(ADVENT_YEAR, 12, 24, 18, 0, 0);
   let nowUtc = Date.now();
-  if (PREVIEW_AS_DAY != null || new URLSearchParams(location.search).has("day")) {
+  if (
+    PREVIEW_AS_DAY != null ||
+    new URLSearchParams(location.search).has("day")
+  ) {
     nowUtc = berlinWallTimeToUtc(
       ADVENT_YEAR,
       12,
@@ -160,36 +175,23 @@ function updateCountdown() {
   }
 
   const diff = endUtc - nowUtc;
-  if (diff <= 0 || (todayEff.year === ADVENT_YEAR && todayEff.month === 12 && todayEff.day >= 24)) {
+  if (
+    diff <= 0 ||
+    (todayEff.year === ADVENT_YEAR &&
+      todayEff.month === 12 &&
+      todayEff.day >= 24)
+  ) {
     box.classList.add("is-done");
-    $("#cd-days").textContent = "0";
-    $("#cd-hours").textContent = "0";
-    $("#cd-mins").textContent = "0";
-    $(".countdown__label").textContent = "Frohe Weihnachten!";
     return;
   }
 
   box.classList.remove("is-done");
-  $(".countdown__label").textContent = "Noch bis Heiligabend";
   const days = Math.floor(diff / 86400000);
   const hours = Math.floor((diff % 86400000) / 3600000);
   const mins = Math.floor((diff % 3600000) / 60000);
   $("#cd-days").textContent = String(days);
   $("#cd-hours").textContent = String(hours);
   $("#cd-mins").textContent = String(mins);
-}
-
-/** Convert a Europe/Berlin wall time to UTC ms (handles CET/CEST). */
-function berlinWallTimeToUtc(year, month, day, hour, minute, second) {
-  // Start with UTC guess, then correct using Berlin offset of that instant
-  let guess = Date.UTC(year, month - 1, day, hour, minute, second);
-  for (let i = 0; i < 3; i++) {
-    const p = berlinParts(new Date(guess));
-    const asUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
-    const wanted = Date.UTC(year, month - 1, day, hour, minute, second);
-    guess += wanted - asUtc;
-  }
-  return guess;
 }
 
 function renderDoors() {
@@ -205,6 +207,7 @@ function renderDoors() {
     btn.className = "door";
     btn.setAttribute("role", "listitem");
     btn.dataset.day = String(day);
+    btn.dataset.skin = String((day - 1) % 8);
 
     if (state === "locked") {
       btn.classList.add("door--locked");
@@ -252,13 +255,12 @@ function renderDoors() {
 
 function openSheet(day) {
   const song = songFor(day);
-  sheetDayLabel.textContent = `Tag ${day}`;
-  sheetTitle.textContent = song.title || `Song für Tag ${day}`;
+  sheetDayLabel.textContent = `tag ${day}`;
+  sheetTitle.textContent = song.title || `song für tag ${day}`;
   sheetNote.textContent = song.note || "";
   sheetNote.hidden = !song.note;
   sheetArt.src = `./assets/${iconFor(day)}.svg`;
-  const embed = `https://open.spotify.com/embed/track/${song.spotifyId}?utm_source=generator&theme=0`;
-  spotifyEmbed.src = embed;
+  spotifyEmbed.src = `https://open.spotify.com/embed/track/${song.spotifyId}?utm_source=generator&theme=0`;
   spotifyOpen.href = `https://open.spotify.com/track/${song.spotifyId}`;
   sheet.hidden = false;
   document.body.style.overflow = "hidden";
@@ -275,7 +277,7 @@ function onDoorClick(day, btn) {
   const state = doorState(day, today);
 
   if (state === "locked") {
-    showToast("Noch nicht — diese Tür öffnet erst an ihrem Tag 🔒");
+    showToast("noch nicht — diese tür wartet auf ihren tag ♡");
     return;
   }
 
@@ -301,22 +303,6 @@ function showCalendar() {
   history.replaceState(null, "", "#kalender");
 }
 
-function spawnSnow(count = 36) {
-  const root = $("#snow");
-  root.innerHTML = "";
-  for (let i = 0; i < count; i++) {
-    const flake = document.createElement("span");
-    const size = 2 + Math.random() * 4;
-    flake.style.width = `${size}px`;
-    flake.style.height = `${size}px`;
-    flake.style.left = `${Math.random() * 100}%`;
-    flake.style.animationDuration = `${8 + Math.random() * 14}s`;
-    flake.style.animationDelay = `${-Math.random() * 12}s`;
-    flake.style.opacity = String(0.35 + Math.random() * 0.5);
-    root.appendChild(flake);
-  }
-}
-
 $("#btn-enter").addEventListener("click", showCalendar);
 $("#sheet-close").addEventListener("click", closeSheet);
 $("#sheet-close-bg").addEventListener("click", closeSheet);
@@ -324,7 +310,6 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !sheet.hidden) closeSheet();
 });
 
-spawnSnow();
 if (location.hash === "#kalender") {
   showCalendar();
 } else {
