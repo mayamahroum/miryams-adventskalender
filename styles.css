@@ -144,9 +144,13 @@ img {
   border: 2px solid var(--ink);
   border-radius: 999px;
   background: var(--pink);
+  color: #111;
+  -webkit-text-fill-color: #111;
   font-size: 1.2rem;
   line-height: 1;
   cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .sign__kicker {
@@ -350,12 +354,25 @@ img {
   border: 2px solid var(--ink);
   border-radius: 999px;
   background: var(--pink);
-  color: var(--ink);
+  color: #111;
+  -webkit-text-fill-color: #111;
   font-size: 1.35rem;
   line-height: 1;
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
+}
+
+.sheet__close:visited,
+.sheet__close:link,
+.sheet__close:hover,
+.sheet__close:active,
+.sign__close:visited,
+.sign__close:link,
+.sign__close:hover,
+.sign__close:active {
+  color: #111;
+  -webkit-text-fill-color: #111;
 }
 
 .sheet__hero {
