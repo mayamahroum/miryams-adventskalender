@@ -1,3 +1,7 @@
 .vercel
 node_modules
 .DS_Store
+
+inspo_by_maya/
+inspo/
+.DS_Store
