@@ -8,20 +8,17 @@
     />
     <meta name="theme-color" content="#F4A8CD" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Dezember · Advent</title>
+    <title>Miryams Adventskalender</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Outfit:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=5" />
+    <link rel="stylesheet" href="./styles.css?v=6" />
   </head>
   <body>
     <main class="poster">
-      <h1 class="poster__title">Dezember</h1>
-      <p class="poster__sub">jeden tag ein song ♡</p>
-
       <div class="door-grid" id="door-grid" role="list"></div>
     </main>
 
@@ -48,6 +45,9 @@
         >
           ×
         </button>
+        <div class="sheet__hero" id="sheet-hero" hidden>
+          <img id="sheet-img" class="sheet__img" src="" alt="" />
+        </div>
         <p class="sheet__day" id="sheet-day-label">Tag 1</p>
         <h2 id="sheet-title">Song</h2>
         <p class="sheet__note" id="sheet-note"></p>
@@ -78,6 +78,6 @@
 
     <div class="toast" id="toast" hidden role="status"></div>
 
-    <script type="module" src="./app.js?v=5"></script>
+    <script type="module" src="./app.js?v=6"></script>
   </body>
 </html>

@@ -16,6 +16,8 @@ const sheet = $("#day-sheet");
 const sheetTitle = $("#sheet-title");
 const sheetNote = $("#sheet-note");
 const sheetDayLabel = $("#sheet-day-label");
+const sheetHero = $("#sheet-hero");
+const sheetImg = $("#sheet-img");
 const spotifyEmbed = $("#spotify-embed");
 const spotifyOpen = $("#spotify-open");
 
@@ -161,10 +163,18 @@ function renderDoors() {
 
 function openSheet(day) {
   const song = songFor(day);
+  const tile = tileFor(day);
   sheetDayLabel.textContent = `Tag ${day}`;
   sheetTitle.textContent = song.title || `Song für Tag ${day}`;
   sheetNote.textContent = song.note || "";
   sheetNote.hidden = !song.note;
+  if (tile.src) {
+    sheetImg.src = tile.src;
+    sheetHero.hidden = false;
+  } else {
+    sheetImg.src = "";
+    sheetHero.hidden = true;
+  }
   spotifyEmbed.src = `https://open.spotify.com/embed/track/${song.spotifyId}?utm_source=generator&theme=0`;
   spotifyOpen.href = `https://open.spotify.com/track/${song.spotifyId}`;
   sheet.hidden = false;
