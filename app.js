@@ -4,8 +4,8 @@ import {
   PREVIEW_AS_DAY,
   PREVIEW_UNLOCK_ALL,
   WELCOME,
-} from "./songs.v17.js";
-import { tiles } from "./tiles.v17.js";
+} from "./songs.v18.js";
+import { tiles } from "./tiles.v18.js";
 
 const STORAGE_KEY = `sister-advent-opened-${ADVENT_YEAR}`;
 const WELCOME_SEEN_KEY = `miri-advent-welcome-seen-${ADVENT_YEAR}`;
@@ -20,8 +20,8 @@ const sheetNote = $("#sheet-note");
 const sheetDayLabel = $("#sheet-day-label");
 const sheetHero = $("#sheet-hero");
 const sheetImg = $("#sheet-img");
-const spotifyEmbed = $("#spotify-embed");
-const spotifyOpen = $("#spotify-open");
+const sheetMedia = $("#sheet-media");
+const sheetCta = $("#sheet-cta");
 
 function berlinParts(date = new Date()) {
   const fmt = new Intl.DateTimeFormat("en-GB", {
@@ -99,11 +99,23 @@ function saveOpened(set) {
 let opened = loadOpened();
 
 function songFor(day) {
-  return songs.find((s) => s.day === day) || songs[0];
+  return songs.find((s) => s.day === day) || {
+    day,
+    title: `Day ${day}`,
+    type: "todo",
+    note: "Coming soon",
+  };
 }
 
 function tileFor(day) {
-  return tiles.find((t) => t.day === day) || { day, src: null, fit: "contain", span: 1 };
+  return (
+    tiles.find((t) => t.day === day) || {
+      day,
+      src: null,
+      fit: "contain",
+      span: 1,
+    }
+  );
 }
 
 function showToast(msg) {
@@ -113,6 +125,94 @@ function showToast(msg) {
   showToast._t = setTimeout(() => {
     toast.hidden = true;
   }, 2600);
+}
+
+function clearMedia() {
+  sheetMedia.innerHTML = "";
+  sheetMedia.hidden = true;
+  sheetCta.hidden = true;
+  sheetCta.removeAttribute("href");
+}
+
+function renderMedia(item) {
+  clearMedia();
+  const type = item.type || "todo";
+
+  if (type === "spotify" && item.id) {
+    const iframe = document.createElement("iframe");
+    iframe.title = "Spotify player";
+    iframe.src = `https://open.spotify.com/embed/track/${item.id}?utm_source=generator&theme=0`;
+    iframe.width = "100%";
+    iframe.height = "152";
+    iframe.allow =
+      "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+    iframe.loading = "lazy";
+    sheetMedia.appendChild(iframe);
+    sheetMedia.hidden = false;
+    sheetCta.href = `https://open.spotify.com/track/${item.id}`;
+    sheetCta.textContent = item.cta || "Open in Spotify";
+    sheetCta.hidden = false;
+    return;
+  }
+
+  if (type === "spotify-episode" && item.id) {
+    const iframe = document.createElement("iframe");
+    iframe.title = "Spotify episode";
+    iframe.src = `https://open.spotify.com/embed/episode/${item.id}?utm_source=generator&theme=0`;
+    iframe.width = "100%";
+    iframe.height = "232";
+    iframe.allow =
+      "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+    iframe.loading = "lazy";
+    sheetMedia.appendChild(iframe);
+    sheetMedia.hidden = false;
+    sheetCta.href = `https://open.spotify.com/episode/${item.id}`;
+    sheetCta.textContent = item.cta || "Open in Spotify";
+    sheetCta.hidden = false;
+    return;
+  }
+
+  if (type === "youtube" && item.id) {
+    const start = item.start ? `&start=${item.start}` : "";
+    const iframe = document.createElement("iframe");
+    iframe.title = "YouTube video";
+    iframe.src = `https://www.youtube.com/embed/${item.id}?rel=0${start}`;
+    iframe.width = "100%";
+    iframe.height = "220";
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    iframe.loading = "lazy";
+    sheetMedia.appendChild(iframe);
+    sheetMedia.hidden = false;
+    const t = item.start ? `&t=${item.start}s` : "";
+    sheetCta.href = `https://www.youtube.com/watch?v=${item.id}${t}`;
+    sheetCta.textContent = item.cta || "Open on YouTube";
+    sheetCta.hidden = false;
+    return;
+  }
+
+  if (type === "video" && item.videoSrc) {
+    const video = document.createElement("video");
+    video.className = "sheet__video";
+    video.src = item.videoSrc;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    sheetMedia.appendChild(video);
+    sheetMedia.hidden = false;
+    return;
+  }
+
+  if (type === "link" && item.url) {
+    sheetCta.href = item.url;
+    sheetCta.textContent = item.cta || "Open link";
+    sheetCta.hidden = false;
+    return;
+  }
+
+  // todo / missing
+  sheetCta.hidden = true;
 }
 
 function renderDoors() {
@@ -135,7 +235,6 @@ function renderDoors() {
     else if (state === "today") btn.classList.add("door--today");
     if (unlocked) btn.classList.add("door--opened");
 
-    // Image keeps its natural aspect ratio; border is on the img itself
     if (tile.src) {
       const img = document.createElement("img");
       img.className = "door__img";
@@ -163,12 +262,12 @@ function renderDoors() {
 }
 
 function openSheet(day) {
-  const song = songFor(day);
+  const item = songFor(day);
   const tile = tileFor(day);
   sheetDayLabel.textContent = `Day ${day}`;
-  sheetTitle.textContent = song.title || `Song for day ${day}`;
-  sheetNote.textContent = song.note || "";
-  sheetNote.hidden = !song.note;
+  sheetTitle.textContent = item.title || `Day ${day}`;
+  sheetNote.textContent = item.note || "";
+  sheetNote.hidden = !item.note;
   if (tile.src) {
     sheetImg.src = tile.src;
     sheetHero.hidden = false;
@@ -176,15 +275,14 @@ function openSheet(day) {
     sheetImg.src = "";
     sheetHero.hidden = true;
   }
-  spotifyEmbed.src = `https://open.spotify.com/embed/track/${song.spotifyId}?utm_source=generator&theme=0`;
-  spotifyOpen.href = `https://open.spotify.com/track/${song.spotifyId}`;
+  renderMedia(item);
   sheet.hidden = false;
   document.body.style.overflow = "hidden";
 }
 
 function closeSheet() {
   sheet.hidden = true;
-  spotifyEmbed.src = "about:blank";
+  clearMedia();
   document.body.style.overflow = "";
 }
 

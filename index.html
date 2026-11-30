@@ -17,7 +17,7 @@
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.v17.css" />
+    <link rel="stylesheet" href="./styles.v18.css" />
   </head>
   <body>
     <main class="poster">
@@ -31,7 +31,9 @@
           title="Message"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-            <path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h15A2.5 2.5 0 0 1 22 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-11Zm2.1-.5 7.2 5.1a1.2 1.2 0 0 0 1.4 0L19.9 6H4.1Zm15.4 1.8-6.5 4.6a2.7 2.7 0 0 1-3 0L3.5 7.8V17.5c0 .55.45 1 1 1h15c.55 0 1-.45 1-1V7.8Z"/>
+            <path
+              d="M2 6.5A2.5 2.5 0 0 1 4.5 4h15A2.5 2.5 0 0 1 22 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-11Zm2.1-.5 7.2 5.1a1.2 1.2 0 0 0 1.4 0L19.9 6H4.1Zm15.4 1.8-6.5 4.6a2.7 2.7 0 0 1-3 0L3.5 7.8V17.5c0 .55.45 1 1 1h15c.55 0 1-.45 1-1V7.8Z"
+            />
           </svg>
         </button>
       </header>
@@ -39,7 +41,6 @@
       <div class="door-grid" id="door-grid" role="list"></div>
     </main>
 
-    <!-- Welcome / message sign -->
     <div
       class="sign"
       id="welcome-sign"
@@ -66,7 +67,9 @@
         <p class="sign__kicker">Message</p>
         <h2 class="sign__title" id="welcome-title"></h2>
         <p class="sign__body" id="welcome-body"></p>
-        <button type="button" class="sign__ok" id="welcome-ok">to the adventskalender!!</button>
+        <button type="button" class="sign__ok" id="welcome-ok">
+          to the adventskalender!!
+        </button>
       </div>
     </div>
 
@@ -97,37 +100,28 @@
           <img id="sheet-img" class="sheet__img" src="" alt="" />
         </div>
         <div class="sheet__meta">
-        <p class="sheet__day" id="sheet-day-label">Day 1</p>
-        <h2 id="sheet-title">Song</h2>
-        <p class="sheet__note" id="sheet-note"></p>
-        <div class="sheet__player">
-          <iframe
-            id="spotify-embed"
-            title="Spotify player"
-            src="about:blank"
-            width="100%"
-            height="152"
-            frameborder="0"
-            allowfullscreen=""
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy"
-          ></iframe>
-        </div>
-        <a
-          class="sheet__link"
-          id="spotify-open"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Open in Spotify
-        </a>
+          <p class="sheet__day" id="sheet-day-label">Day 1</p>
+          <h2 id="sheet-title">Song</h2>
+          <p class="sheet__note" id="sheet-note"></p>
+
+          <div class="sheet__media" id="sheet-media" hidden></div>
+
+          <a
+            class="sheet__link"
+            id="sheet-cta"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            Open
+          </a>
         </div>
       </div>
     </div>
 
     <div class="toast" id="toast" hidden role="status"></div>
 
-    <script type="module" src="./app.v17.js"></script>
+    <script type="module" src="./app.v18.js"></script>
   </body>
 </html>

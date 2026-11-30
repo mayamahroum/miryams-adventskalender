@@ -429,16 +429,25 @@ img {
   line-height: 1.45;
 }
 
-.sheet__player {
-  margin: 0;
+.sheet__media {
+  margin: 0 0 0.85rem;
   border: 2px solid var(--ink);
   border-radius: 12px;
   overflow: hidden;
-  background: #eee;
+  background: #111;
 }
 
-.sheet__player iframe {
+.sheet__media iframe,
+.sheet__media video,
+.sheet__video {
   display: block;
+  width: 100%;
+  border: 0;
+  background: #000;
+}
+
+.sheet__video {
+  max-height: 70dvh;
 }
 
 .sheet__link {
