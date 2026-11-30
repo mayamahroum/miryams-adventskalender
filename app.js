@@ -1,4 +1,9 @@
-import { songs, ADVENT_YEAR, PREVIEW_AS_DAY } from "./songs.js";
+import {
+  songs,
+  ADVENT_YEAR,
+  PREVIEW_AS_DAY,
+  PREVIEW_UNLOCK_ALL,
+} from "./songs.js";
 import { tiles } from "./tiles.js";
 
 const STORAGE_KEY = `sister-advent-opened-${ADVENT_YEAR}`;
@@ -58,6 +63,9 @@ function getEffectiveToday() {
 }
 
 function doorState(dayNum, today) {
+  if (PREVIEW_UNLOCK_ALL) {
+    return dayNum === today.day ? "today" : "past";
+  }
   if (today.year < ADVENT_YEAR) return "locked";
   if (today.year > ADVENT_YEAR) return "past";
   if (today.month < 12) return "locked";
@@ -110,7 +118,7 @@ function renderDoors() {
   for (let day = 1; day <= 24; day++) {
     const state = doorState(day, today);
     const tile = tileFor(day);
-    const isOpened = opened.has(day) && state !== "locked";
+    const unlocked = state !== "locked";
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "door";
@@ -122,20 +130,21 @@ function renderDoors() {
     btn.classList.add(tile.fit === "contain" ? "door--contain" : "door--cover");
     if (!tile.src) btn.classList.add("door--empty");
 
-    if (state === "locked") {
+    if (!unlocked) {
       btn.classList.add("door--locked");
     } else if (state === "today") {
       btn.classList.add("door--today");
     }
-    if (isOpened) btn.classList.add("door--opened");
+    if (unlocked) btn.classList.add("door--opened");
 
     const media = document.createElement("span");
     media.className = "door__media";
-    if (tile.src) {
+    // Poster preview: show your art on every unlocked door
+    if (tile.src && unlocked) {
       const img = document.createElement("img");
       img.src = tile.src;
       img.alt = "";
-      img.loading = "lazy";
+      img.loading = "eager";
       img.draggable = false;
       media.appendChild(img);
     }
@@ -146,7 +155,7 @@ function renderDoors() {
     num.textContent = String(day);
     btn.appendChild(num);
 
-    if (state === "locked") {
+    if (!unlocked) {
       const lock = document.createElement("span");
       lock.className = "door__lock";
       lock.textContent = "🔒";
