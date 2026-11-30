@@ -1,9 +1,9 @@
-/** Rearranged for collage fit. Aspect ratios preserved. */
+/** Temporary day numbers — tell Maya the order you want. */
 export const tiles = [
   { day: 1, src: "./tiles/day-01.jpg", fit: "contain", span: 1 },
   { day: 2, src: "./tiles/day-02.jpg", fit: "contain", span: 1 },
   { day: 3, src: "./tiles/day-03.jpg", fit: "contain", span: 1 },
-  { day: 4, src: "./tiles/day-04.jpg", fit: "contain", span: 2 },
+  { day: 4, src: "./tiles/day-04.jpg", fit: "contain", span: 1 },
   { day: 5, src: "./tiles/day-05.jpg", fit: "contain", span: 1 },
   { day: 6, src: "./tiles/day-06.jpg", fit: "contain", span: 1 },
   { day: 7, src: "./tiles/day-07.jpg", fit: "contain", span: 1 },
@@ -19,10 +19,10 @@ export const tiles = [
   { day: 17, src: "./tiles/day-17.jpg", fit: "contain", span: 1 },
   { day: 18, src: "./tiles/day-18.jpg", fit: "contain", span: 1 },
   { day: 19, src: "./tiles/day-19.jpg", fit: "contain", span: 1 },
-  { day: 20, src: null, fit: "contain", span: 1 },
-  { day: 21, src: null, fit: "contain", span: 1 },
-  { day: 22, src: null, fit: "contain", span: 1 },
-  { day: 23, src: null, fit: "contain", span: 1 },
-  { day: 24, src: null, fit: "contain", span: 1 },
+  { day: 20, src: "./tiles/day-20.jpg", fit: "contain", span: 1 },
+  { day: 21, src: "./tiles/day-21.jpg", fit: "contain", span: 1 },
+  { day: 22, src: "./tiles/day-22.jpg", fit: "contain", span: 1 },
+  { day: 23, src: "./tiles/day-23.jpg", fit: "contain", span: 1 },
+  { day: 24, src: "./tiles/day-24.jpg", fit: "contain", span: 1 },
 ];
 
