@@ -4,10 +4,10 @@ import {
   PREVIEW_AS_DAY,
   PREVIEW_UNLOCK_ALL,
   WELCOME,
-} from "./songs.v20.js";
-import { tiles } from "./tiles.v20.js";
+} from "./songs.v21.js";
+import { tiles } from "./tiles.v21.js";
 
-const STORAGE_KEY = `sister-advent-opened-${ADVENT_YEAR}-v2`;
+const STORAGE_KEY = `sister-advent-opened-${ADVENT_YEAR}-v3`;
 const WELCOME_SEEN_KEY = `miri-advent-welcome-seen-${ADVENT_YEAR}`;
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -55,11 +55,11 @@ function getEffectiveToday() {
   const qDay = params.get("day");
   if (qDay && /^\d{1,2}$/.test(qDay)) {
     const n = Number(qDay);
-    if (n >= 1 && n <= 24) {
+    if (n >= 1 && n <= TOTAL_DAYS) {
       return { year: ADVENT_YEAR, month: 12, day: n };
     }
   }
-  if (PREVIEW_AS_DAY != null && PREVIEW_AS_DAY >= 1 && PREVIEW_AS_DAY <= 24) {
+  if (PREVIEW_AS_DAY != null && PREVIEW_AS_DAY >= 1 && PREVIEW_AS_DAY <= TOTAL_DAYS) {
     return { year: ADVENT_YEAR, month: 12, day: PREVIEW_AS_DAY };
   }
   const b = berlinParts();
@@ -219,7 +219,7 @@ function renderDoors() {
   const today = getEffectiveToday();
   doorGrid.innerHTML = "";
 
-  for (let day = 1; day <= 24; day++) {
+  for (let day = 1; day <= TOTAL_DAYS; day++) {
     const state = doorState(day, today);
     const tile = tileFor(day);
     const unlocked = state !== "locked";
