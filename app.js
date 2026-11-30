@@ -127,20 +127,17 @@ function renderDoors() {
     btn.dataset.day = String(day);
 
     if (tile.span === 2) btn.classList.add("door--span2");
-    btn.classList.add(tile.fit === "contain" ? "door--contain" : "door--cover");
+    btn.classList.add(tile.fit === "cover" ? "door--cover" : "door--contain");
     if (!tile.src) btn.classList.add("door--empty");
 
-    if (!unlocked) {
-      btn.classList.add("door--locked");
-    } else if (state === "today") {
-      btn.classList.add("door--today");
-    }
+    if (!unlocked) btn.classList.add("door--locked");
+    else if (state === "today") btn.classList.add("door--today");
     if (unlocked) btn.classList.add("door--opened");
 
     const media = document.createElement("span");
     media.className = "door__media";
-    // Poster preview: show your art on every unlocked door
-    if (tile.src && unlocked) {
+    // Always show art (even on locked days) — no overlay
+    if (tile.src) {
       const img = document.createElement("img");
       img.src = tile.src;
       img.alt = "";
@@ -154,14 +151,6 @@ function renderDoors() {
     num.className = "door__num";
     num.textContent = String(day);
     btn.appendChild(num);
-
-    if (!unlocked) {
-      const lock = document.createElement("span");
-      lock.className = "door__lock";
-      lock.textContent = "🔒";
-      lock.setAttribute("aria-hidden", "true");
-      btn.appendChild(lock);
-    }
 
     btn.addEventListener("click", () => onDoorClick(day, btn, state));
     doorGrid.appendChild(btn);
