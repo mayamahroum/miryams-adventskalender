@@ -3,10 +3,12 @@ import {
   ADVENT_YEAR,
   PREVIEW_AS_DAY,
   PREVIEW_UNLOCK_ALL,
+  WELCOME,
 } from "./songs.js";
 import { tiles } from "./tiles.js";
 
 const STORAGE_KEY = `sister-advent-opened-${ADVENT_YEAR}`;
+const WELCOME_SEEN_KEY = `miri-advent-welcome-seen-${ADVENT_YEAR}`;
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -203,10 +205,38 @@ function onDoorClick(day, btn, state) {
   openSheet(day);
 }
 
+const welcomeSign = $("#welcome-sign");
+const welcomeTitle = $("#welcome-title");
+const welcomeBody = $("#welcome-body");
+
+function openWelcome() {
+  welcomeTitle.textContent = WELCOME.title;
+  welcomeBody.textContent = WELCOME.body;
+  welcomeSign.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeWelcome() {
+  welcomeSign.hidden = true;
+  localStorage.setItem(WELCOME_SEEN_KEY, "1");
+  if (sheet.hidden) document.body.style.overflow = "";
+}
+
+$("#btn-message").addEventListener("click", openWelcome);
+$("#welcome-close").addEventListener("click", closeWelcome);
+$("#welcome-close-bg").addEventListener("click", closeWelcome);
+$("#welcome-ok").addEventListener("click", closeWelcome);
+
 $("#sheet-close").addEventListener("click", closeSheet);
 $("#sheet-close-bg").addEventListener("click", closeSheet);
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !sheet.hidden) closeSheet();
+  if (e.key !== "Escape") return;
+  if (!welcomeSign.hidden) closeWelcome();
+  else if (!sheet.hidden) closeSheet();
 });
 
 renderDoors();
+
+if (!localStorage.getItem(WELCOME_SEEN_KEY)) {
+  openWelcome();
+}

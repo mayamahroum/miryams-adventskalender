@@ -17,6 +17,12 @@ export const PREVIEW_UNLOCK_ALL = true;
 /** @type {number | null} — pretend today is this Dec day (ignored if UNLOCK_ALL). */
 export const PREVIEW_AS_DAY = 24;
 
+/** First-visit / message-button note — edit this anytime. */
+export const WELCOME = {
+  title: "Hey Miri ♡",
+  body: "Jeden Tag ein Song zum Erinnern — kein Zeug, nur Musik. Öffne die Tür vom heutigen Tag und hör rein. Frohe Adventszeit!",
+};
+
 const PLACEHOLDER = {
   spotifyId: "0bYg9bo50gSsH3LtXe2SQn",
   title: "All I Want for Christmas Is You",

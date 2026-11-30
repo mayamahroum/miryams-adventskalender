@@ -8,19 +8,63 @@
     />
     <meta name="theme-color" content="#F4A8CD" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Miryams Adventskalender</title>
+    <title>Miri's Adventskalendar</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=7" />
+    <link rel="stylesheet" href="./styles.css?v=8" />
   </head>
   <body>
     <main class="poster">
+      <header class="poster__head">
+        <h1 class="poster__title">Miri's Adventskalendar</h1>
+        <button
+          type="button"
+          class="msg-btn"
+          id="btn-message"
+          aria-label="Nachricht öffnen"
+          title="Nachricht"
+        >
+          ✉
+        </button>
+      </header>
+
       <div class="door-grid" id="door-grid" role="list"></div>
     </main>
+
+    <!-- Welcome / message sign -->
+    <div
+      class="sign"
+      id="welcome-sign"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="welcome-title"
+    >
+      <button
+        type="button"
+        class="sign__backdrop"
+        id="welcome-close-bg"
+        aria-label="Schließen"
+      ></button>
+      <div class="sign__board">
+        <button
+          type="button"
+          class="sign__close"
+          id="welcome-close"
+          aria-label="Schließen"
+        >
+          ×
+        </button>
+        <p class="sign__kicker">Nachricht</p>
+        <h2 class="sign__title" id="welcome-title"></h2>
+        <p class="sign__body" id="welcome-body"></p>
+        <button type="button" class="sign__ok" id="welcome-ok">Los geht’s</button>
+      </div>
+    </div>
 
     <div
       class="sheet"
@@ -78,6 +122,6 @@
 
     <div class="toast" id="toast" hidden role="status"></div>
 
-    <script type="module" src="./app.js?v=7"></script>
+    <script type="module" src="./app.js?v=8"></script>
   </body>
 </html>
