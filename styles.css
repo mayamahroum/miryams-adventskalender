@@ -176,15 +176,27 @@ img {
 }
 
 .sign__ok {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
   min-height: 2.9rem;
   border: var(--border) solid var(--ink);
   border-radius: 999px;
   background: var(--pink);
+  color: var(--ink);
   font: inherit;
   font-weight: 600;
   font-size: 1.02rem;
   cursor: pointer;
+}
+
+.sign__ok:visited,
+.sign__ok:link,
+.sign__ok:hover,
+.sign__ok:active,
+.sign__ok:focus {
+  background: var(--pink);
+  color: var(--ink);
 }
 
 /* One image per row — full width, natural height */
@@ -296,7 +308,7 @@ img {
   z-index: 1;
   width: min(100%, 28rem);
   margin: 0 auto;
-  padding: 3rem 1rem calc(1.25rem + var(--safe-b));
+  padding: 0 0 calc(1.25rem + var(--safe-b));
   background: var(--paper);
   border: var(--border) solid var(--ink);
   border-bottom: 0;
@@ -320,21 +332,24 @@ img {
 
 .sheet__close {
   position: absolute;
-  top: calc(0.7rem + var(--safe-t));
-  right: 0.8rem;
+  top: 0.65rem;
+  right: 0.65rem;
   z-index: 3;
   width: 2.4rem;
   height: 2.4rem;
   border: 2px solid var(--ink);
   border-radius: 999px;
   background: var(--pink);
+  color: var(--ink);
   font-size: 1.35rem;
   line-height: 1;
   cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .sheet__hero {
-  margin: 0 0 1rem;
+  margin: 0;
   flex: 0 0 auto;
   display: grid;
   place-items: center;
@@ -342,15 +357,21 @@ img {
 
 .sheet__img {
   display: block;
-  width: auto;
+  width: 100%;
   height: auto;
   max-width: 100%;
-  max-height: min(70dvh, 32rem);
+  max-height: min(78dvh, 36rem);
   object-fit: contain;
-  object-position: center;
+  object-position: center top;
   margin-inline: auto;
-  border: var(--border) solid var(--ink);
+  border: 0;
+  border-bottom: var(--border) solid var(--ink);
   background: var(--pink);
+  border-radius: 1.2rem 1.2rem 0 0;
+}
+
+.sheet__meta {
+  padding: 0.9rem 1rem 0;
 }
 
 .sheet__day {
@@ -379,6 +400,7 @@ img {
 }
 
 .sheet__player {
+  margin: 0;
   border: 2px solid var(--ink);
   border-radius: 12px;
   overflow: hidden;
@@ -393,7 +415,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 0.85rem;
+  margin: 0.85rem 0 0;
   min-height: 2.9rem;
   border: 2px solid var(--ink);
   border-radius: 999px;
@@ -401,6 +423,15 @@ img {
   color: var(--ink);
   font-weight: 600;
   text-decoration: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.sheet__link:visited,
+.sheet__link:hover,
+.sheet__link:active {
+  color: var(--ink);
+  background: var(--pink);
 }
 
 .toast {
