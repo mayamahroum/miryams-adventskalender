@@ -1,0 +1,10 @@
+{
+  "name": "sister-advent",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Personal Spotify advent calendar",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "deploy": "npx --yes vercel --yes --prod"
+  }
+}

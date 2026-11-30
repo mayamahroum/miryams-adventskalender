@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" fill="none">
+  <!-- night window glow -->
+  <rect x="28" y="36" width="304" height="200" rx="28" fill="#132447"/>
+  <rect x="48" y="56" width="120" height="100" rx="12" fill="#1e3a6e"/>
+  <circle cx="78" cy="88" r="10" fill="#e8c36a" opacity=".85"/>
+  <circle cx="108" cy="78" r="6" fill="#f4f7fb" opacity=".5"/>
+  <circle cx="130" cy="96" r="4" fill="#f4f7fb" opacity=".4"/>
+  <!-- snow outside -->
+  <circle cx="70" cy="120" r="2" fill="#fff" opacity=".7"/>
+  <circle cx="95" cy="110" r="1.5" fill="#fff" opacity=".6"/>
+  <circle cx="140" cy="130" r="2" fill="#fff" opacity=".5"/>
+  <!-- tree -->
+  <path d="M250 200 L220 140 L235 140 L210 95 L225 95 L248 55 L271 95 L286 95 L261 140 L276 140 Z" fill="#3d9b6e"/>
+  <rect x="242" y="200" width="16" height="22" rx="2" fill="#6b4a2e"/>
+  <circle cx="248" cy="52" r="8" fill="#e8c36a"/>
+  <circle cx="232" cy="120" r="4" fill="#e15b5b"/>
+  <circle cx="258" cy="105" r="4" fill="#9ec9e8"/>
+  <circle cx="245" cy="145" r="4" fill="#e8c36a"/>
+  <circle cx="265" cy="155" r="3.5" fill="#e15b5b"/>
+  <!-- fireplace -->
+  <rect x="55" y="170" width="90" height="55" rx="8" fill="#243a66"/>
+  <rect x="68" y="182" width="64" height="35" rx="4" fill="#0b1a3a"/>
+  <path d="M78 210 Q90 185 100 210 Q110 188 120 210 Z" fill="#e15b5b"/>
+  <path d="M85 210 Q100 192 112 210 Z" fill="#e8c36a"/>
+  <!-- stockings -->
+  <path d="M75 170 v22 c0 8 10 10 12 2 v-24z" fill="#e15b5b"/>
+  <path d="M95 170 v20 c0 8 10 10 12 2 v-22z" fill="#3d9b6e"/>
+  <path d="M115 170 v22 c0 8 10 10 12 2 v-24z" fill="#e8c36a"/>
+  <!-- dog -->
+  <ellipse cx="175" cy="208" rx="28" ry="18" fill="#c4a574"/>
+  <circle cx="158" cy="192" r="14" fill="#c4a574"/>
+  <ellipse cx="150" cy="188" rx="5" ry="8" fill="#a87848"/>
+  <ellipse cx="166" cy="188" rx="5" ry="8" fill="#a87848"/>
+  <circle cx="154" cy="193" r="2" fill="#0b1a3a"/>
+  <circle cx="162" cy="193" r="2" fill="#0b1a3a"/>
+  <ellipse cx="158" cy="198" rx="3" ry="2" fill="#6b4a2e"/>
+  <ellipse cx="195" cy="214" rx="8" ry="5" fill="#c4a574"/>
+  <!-- rug -->
+  <ellipse cx="180" cy="232" rx="70" ry="10" fill="#1a2f55"/>
+  <!-- gifts -->
+  <rect x="210" y="210" width="28" height="22" rx="3" fill="#e15b5b"/>
+  <rect x="221" y="210" width="6" height="22" fill="#e8c36a"/>
+  <rect x="210" y="218" width="28" height="6" fill="#e8c36a"/>
+  <rect x="245" y="214" width="22" height="18" rx="3" fill="#3d9b6e"/>
+  <rect x="253" y="214" width="5" height="18" fill="#f4f7fb"/>
+</svg>

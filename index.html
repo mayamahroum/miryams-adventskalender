@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b1a3a" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Dein Adventskalender</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="snow" aria-hidden="true" id="snow"></div>
+
+    <!-- Welcome -->
+    <section class="screen screen--welcome" id="screen-welcome" data-screen="welcome">
+      <div class="welcome__art" aria-hidden="true">
+        <img src="./assets/welcome.svg" alt="" width="360" height="280" />
+      </div>
+      <div class="welcome__copy">
+        <p class="kicker">Für dich</p>
+        <h1>Dein Advents&shy;kalender</h1>
+        <p class="lead">
+          Jeden Tag eine Tür. Dahinter ein Song — zum Erinnern, Mitsingen und
+          einfach schön fühlen.
+        </p>
+        <button type="button" class="btn btn--primary" id="btn-enter">
+          Kalender öffnen
+        </button>
+      </div>
+    </section>
+
+    <!-- Calendar -->
+    <section
+      class="screen screen--calendar is-hidden"
+      id="screen-calendar"
+      data-screen="calendar"
+      hidden
+    >
+      <header class="cal-header">
+        <div>
+          <p class="kicker">Musik-Advent</p>
+          <h2 class="cal-title">Dein täglicher Song</h2>
+        </div>
+        <div class="date-badge" id="date-badge">—</div>
+      </header>
+
+      <div class="countdown" id="countdown" aria-live="polite">
+        <span class="countdown__label">Noch bis Heiligabend</span>
+        <div class="countdown__digits">
+          <div><strong id="cd-days">0</strong><span>Tage</span></div>
+          <div><strong id="cd-hours">0</strong><span>Std</span></div>
+          <div><strong id="cd-mins">0</strong><span>Min</span></div>
+        </div>
+      </div>
+
+      <div class="door-grid" id="door-grid" role="list"></div>
+    </section>
+
+    <!-- Day reveal sheet -->
+    <div
+      class="sheet"
+      id="day-sheet"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sheet-title"
+    >
+      <button type="button" class="sheet__backdrop" id="sheet-close-bg" aria-label="Schließen"></button>
+      <div class="sheet__panel">
+        <button type="button" class="sheet__close" id="sheet-close" aria-label="Schließen">
+          ×
+        </button>
+        <div class="sheet__art" aria-hidden="true">
+          <img id="sheet-art" src="./assets/door-gift.svg" alt="" width="140" height="140" />
+        </div>
+        <p class="kicker" id="sheet-day-label">Tag 1</p>
+        <h2 id="sheet-title">Song</h2>
+        <p class="sheet__note" id="sheet-note"></p>
+        <div class="sheet__player">
+          <iframe
+            id="spotify-embed"
+            title="Spotify player"
+            style="border-radius: 12px"
+            src="about:blank"
+            width="100%"
+            height="152"
+            frameborder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+          ></iframe>
+        </div>
+        <a
+          class="btn btn--ghost"
+          id="spotify-open"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          In Spotify öffnen
+        </a>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" hidden role="status"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
