@@ -1,29 +1,16 @@
 import { songs, ADVENT_YEAR, PREVIEW_AS_DAY } from "./songs.js";
+import { tiles } from "./tiles.js";
 
 const STORAGE_KEY = `sister-advent-opened-${ADVENT_YEAR}`;
-const DOOR_ICONS = [
-  "sticker-heart",
-  "sticker-star",
-  "sticker-fish",
-  "sticker-shell",
-  "sticker-flower",
-  "sticker-sun",
-  "sticker-bow",
-  "sticker-moon",
-];
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
-const screenWelcome = $("#screen-welcome");
-const screenCalendar = $("#screen-calendar");
 const doorGrid = $("#door-grid");
-const dateBadge = $("#date-badge");
 const toast = $("#toast");
 const sheet = $("#day-sheet");
 const sheetTitle = $("#sheet-title");
 const sheetNote = $("#sheet-note");
 const sheetDayLabel = $("#sheet-day-label");
-const sheetArt = $("#sheet-art");
 const spotifyEmbed = $("#spotify-embed");
 const spotifyOpen = $("#spotify-open");
 
@@ -103,8 +90,8 @@ function songFor(day) {
   return songs.find((s) => s.day === day) || songs[0];
 }
 
-function iconFor(day) {
-  return DOOR_ICONS[(day - 1) % DOOR_ICONS.length];
+function tileFor(day) {
+  return tiles.find((t) => t.day === day) || { day, src: null, fit: "contain", span: 1 };
 }
 
 function showToast(msg) {
@@ -116,150 +103,68 @@ function showToast(msg) {
   }, 2600);
 }
 
-function formatBadge(today) {
-  const months = [
-    "",
-    "jan",
-    "feb",
-    "mär",
-    "apr",
-    "mai",
-    "jun",
-    "jul",
-    "aug",
-    "sep",
-    "okt",
-    "nov",
-    "dez",
-  ];
-  return `${today.day}. ${months[today.month]}`;
-}
-
-function berlinWallTimeToUtc(year, month, day, hour, minute, second) {
-  let guess = Date.UTC(year, month - 1, day, hour, minute, second);
-  for (let i = 0; i < 3; i++) {
-    const p = berlinParts(new Date(guess));
-    const asUtc = Date.UTC(
-      p.year,
-      p.month - 1,
-      p.day,
-      p.hour,
-      p.minute,
-      p.second
-    );
-    const wanted = Date.UTC(year, month - 1, day, hour, minute, second);
-    guess += wanted - asUtc;
-  }
-  return guess;
-}
-
-function updateCountdown() {
-  const box = $("#countdown");
-  const todayEff = getEffectiveToday();
-  const b = berlinParts();
-
-  const endUtc = berlinWallTimeToUtc(ADVENT_YEAR, 12, 24, 18, 0, 0);
-  let nowUtc = Date.now();
-  if (
-    PREVIEW_AS_DAY != null ||
-    new URLSearchParams(location.search).has("day")
-  ) {
-    nowUtc = berlinWallTimeToUtc(
-      ADVENT_YEAR,
-      12,
-      todayEff.day,
-      b.hour,
-      b.minute,
-      b.second
-    );
-  }
-
-  const diff = endUtc - nowUtc;
-  if (
-    diff <= 0 ||
-    (todayEff.year === ADVENT_YEAR &&
-      todayEff.month === 12 &&
-      todayEff.day >= 24)
-  ) {
-    box.classList.add("is-done");
-    return;
-  }
-
-  box.classList.remove("is-done");
-  const days = Math.floor(diff / 86400000);
-  const hours = Math.floor((diff % 86400000) / 3600000);
-  const mins = Math.floor((diff % 3600000) / 60000);
-  $("#cd-days").textContent = String(days);
-  $("#cd-hours").textContent = String(hours);
-  $("#cd-mins").textContent = String(mins);
-}
-
 function renderDoors() {
   const today = getEffectiveToday();
-  dateBadge.textContent = formatBadge(today);
   doorGrid.innerHTML = "";
 
   for (let day = 1; day <= 24; day++) {
     const state = doorState(day, today);
+    const tile = tileFor(day);
     const isOpened = opened.has(day) && state !== "locked";
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "door";
     btn.setAttribute("role", "listitem");
+    btn.setAttribute("aria-label", `Tag ${day}`);
     btn.dataset.day = String(day);
-    btn.dataset.skin = String((day - 1) % 8);
+
+    if (tile.span === 2) btn.classList.add("door--span2");
+    btn.classList.add(tile.fit === "contain" ? "door--contain" : "door--cover");
+    if (!tile.src) btn.classList.add("door--empty");
 
     if (state === "locked") {
       btn.classList.add("door--locked");
-      btn.disabled = true;
     } else if (state === "today") {
       btn.classList.add("door--today");
     }
     if (isOpened) btn.classList.add("door--opened");
 
+    const media = document.createElement("span");
+    media.className = "door__media";
+    if (tile.src) {
+      const img = document.createElement("img");
+      img.src = tile.src;
+      img.alt = "";
+      img.loading = "lazy";
+      img.draggable = false;
+      media.appendChild(img);
+    }
+    btn.appendChild(media);
+
     const num = document.createElement("span");
     num.className = "door__num";
     num.textContent = String(day);
-
-    const iconWrap = document.createElement("span");
-    iconWrap.className = "door__icon";
-    const img = document.createElement("img");
-    if (state === "locked") {
-      img.src = "./assets/lock.svg";
-      img.alt = "";
-    } else if (isOpened) {
-      img.src = `./assets/${iconFor(day)}.svg`;
-      img.alt = "";
-    } else {
-      img.src = "./assets/door-closed.svg";
-      img.alt = "";
-    }
-    iconWrap.appendChild(img);
-
     btn.appendChild(num);
-    btn.appendChild(iconWrap);
 
     if (state === "locked") {
-      const label = document.createElement("span");
-      label.className = "door__lock-date";
-      label.textContent = `${String(day).padStart(2, "0")}.12.`;
-      btn.appendChild(label);
+      const lock = document.createElement("span");
+      lock.className = "door__lock";
+      lock.textContent = "🔒";
+      lock.setAttribute("aria-hidden", "true");
+      btn.appendChild(lock);
     }
 
-    btn.addEventListener("click", () => onDoorClick(day, btn));
+    btn.addEventListener("click", () => onDoorClick(day, btn, state));
     doorGrid.appendChild(btn);
   }
-
-  updateCountdown();
 }
 
 function openSheet(day) {
   const song = songFor(day);
-  sheetDayLabel.textContent = `tag ${day}`;
-  sheetTitle.textContent = song.title || `song für tag ${day}`;
+  sheetDayLabel.textContent = `Tag ${day}`;
+  sheetTitle.textContent = song.title || `Song für Tag ${day}`;
   sheetNote.textContent = song.note || "";
   sheetNote.hidden = !song.note;
-  sheetArt.src = `./assets/${iconFor(day)}.svg`;
   spotifyEmbed.src = `https://open.spotify.com/embed/track/${song.spotifyId}?utm_source=generator&theme=0`;
   spotifyOpen.href = `https://open.spotify.com/track/${song.spotifyId}`;
   sheet.hidden = false;
@@ -272,12 +177,9 @@ function closeSheet() {
   document.body.style.overflow = "";
 }
 
-function onDoorClick(day, btn) {
-  const today = getEffectiveToday();
-  const state = doorState(day, today);
-
+function onDoorClick(day, btn, state) {
   if (state === "locked") {
-    showToast("noch nicht — diese tür wartet auf ihren tag ♡");
+    showToast("Noch nicht — diese Tür öffnet erst an ihrem Tag");
     return;
   }
 
@@ -287,32 +189,15 @@ function onDoorClick(day, btn) {
 
   if (firstOpen) {
     btn.classList.add("door--pop", "door--opened");
-    const img = btn.querySelector("img");
-    if (img) img.src = `./assets/${iconFor(day)}.svg`;
   }
 
   openSheet(day);
 }
 
-function showCalendar() {
-  screenWelcome.hidden = true;
-  screenWelcome.classList.add("is-hidden");
-  screenCalendar.hidden = false;
-  screenCalendar.classList.remove("is-hidden");
-  renderDoors();
-  history.replaceState(null, "", "#kalender");
-}
-
-$("#btn-enter").addEventListener("click", showCalendar);
 $("#sheet-close").addEventListener("click", closeSheet);
 $("#sheet-close-bg").addEventListener("click", closeSheet);
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !sheet.hidden) closeSheet();
 });
 
-if (location.hash === "#kalender") {
-  showCalendar();
-} else {
-  updateCountdown();
-}
-setInterval(updateCountdown, 30000);
+renderDoors();
