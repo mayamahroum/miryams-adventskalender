@@ -239,17 +239,17 @@ img {
 
 .door__num {
   position: absolute;
-  top: 0.55rem;
-  left: 0.6rem;
+  top: 0.65rem;
+  left: 0.7rem;
   z-index: 2;
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: 1.85rem;
+  font-weight: 800;
   line-height: 1;
   color: var(--ink);
   pointer-events: none;
   text-shadow:
-    0 0 3px var(--pink),
-    0 0 6px var(--pink),
+    0 0 4px var(--pink),
+    0 0 8px var(--pink),
     1px 1px 0 var(--pink);
 }
 
@@ -274,20 +274,20 @@ img {
   }
 }
 
-/* Day reveal — big image + clean sans type */
+/* Day reveal — full image visible, then song */
 .sheet {
   position: fixed;
   inset: 0;
   z-index: 40;
   display: grid;
-  align-items: end;
+  align-items: stretch;
 }
 
 .sheet__backdrop {
   position: absolute;
   inset: 0;
   border: 0;
-  background: rgba(17, 17, 17, 0.45);
+  background: rgba(17, 17, 17, 0.5);
   cursor: pointer;
 }
 
@@ -296,14 +296,17 @@ img {
   z-index: 1;
   width: min(100%, 28rem);
   margin: 0 auto;
-  padding: 1.1rem 1.1rem calc(1.4rem + var(--safe-b));
+  padding: 3rem 1rem calc(1.25rem + var(--safe-b));
   background: var(--paper);
   border: var(--border) solid var(--ink);
   border-bottom: 0;
   border-radius: 1.35rem 1.35rem 0 0;
   animation: sheet-up 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  max-height: min(94dvh, 44rem);
+  max-height: 100dvh;
+  height: 100%;
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
 }
 
 @keyframes sheet-up {
@@ -317,11 +320,11 @@ img {
 
 .sheet__close {
   position: absolute;
-  top: 0.7rem;
+  top: calc(0.7rem + var(--safe-t));
   right: 0.8rem;
   z-index: 3;
-  width: 2.2rem;
-  height: 2.2rem;
+  width: 2.4rem;
+  height: 2.4rem;
   border: 2px solid var(--ink);
   border-radius: 999px;
   background: var(--pink);
@@ -331,12 +334,20 @@ img {
 }
 
 .sheet__hero {
-  margin: 0 0 0.85rem;
+  margin: 0 0 1rem;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
 }
 
 .sheet__img {
-  width: 100%;
+  display: block;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: min(70dvh, 32rem);
+  object-fit: contain;
+  object-position: center;
   margin-inline: auto;
   border: var(--border) solid var(--ink);
   background: var(--pink);
