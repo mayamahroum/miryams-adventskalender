@@ -128,7 +128,6 @@ function renderDoors() {
     btn.setAttribute("aria-label", `Tag ${day}`);
     btn.dataset.day = String(day);
 
-    if (tile.span === 2) btn.classList.add("door--span2");
     if (!tile.src) btn.classList.add("door--empty");
     if (!unlocked) btn.classList.add("door--locked");
     else if (state === "today") btn.classList.add("door--today");
