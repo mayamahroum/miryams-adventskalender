@@ -127,7 +127,7 @@ function renderDoors() {
     btn.type = "button";
     btn.className = "door";
     btn.setAttribute("role", "listitem");
-    btn.setAttribute("aria-label", `Tag ${day}`);
+    btn.setAttribute("aria-label", `Day ${day}`);
     btn.dataset.day = String(day);
 
     if (!tile.src) btn.classList.add("door--empty");
@@ -165,8 +165,8 @@ function renderDoors() {
 function openSheet(day) {
   const song = songFor(day);
   const tile = tileFor(day);
-  sheetDayLabel.textContent = `Tag ${day}`;
-  sheetTitle.textContent = song.title || `Song für Tag ${day}`;
+  sheetDayLabel.textContent = `Day ${day}`;
+  sheetTitle.textContent = song.title || `Song for day ${day}`;
   sheetNote.textContent = song.note || "";
   sheetNote.hidden = !song.note;
   if (tile.src) {
@@ -190,7 +190,7 @@ function closeSheet() {
 
 function onDoorClick(day, btn, state) {
   if (state === "locked") {
-    showToast("Noch nicht — diese Tür öffnet erst an ihrem Tag");
+    showToast("Not yet — this door opens on its day");
     return;
   }
 

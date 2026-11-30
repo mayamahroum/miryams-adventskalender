@@ -19,8 +19,12 @@ export const PREVIEW_AS_DAY = 24;
 
 /** First-visit / message-button note — edit this anytime. */
 export const WELCOME = {
-  title: "Hey Miri ♡",
-  body: "Jeden Tag ein Song zum Erinnern — kein Zeug, nur Musik. Öffne die Tür vom heutigen Tag und hör rein. Frohe Adventszeit!",
+  title: "Happy December Habibi!",
+  body: `Bc you said you didnt want any stuff, and i didnt have so much time to go buy stuff, this years calendar is digital.
+
+For me, december is really such a nice time to get cozy, be with friends, think about the past year and reminisce on old times (you kow how much i love doing that!)
+
+Hope you can have some fun with each day! (we can open the last 2 together) love you!`,
 };
 
 const PLACEHOLDER = {

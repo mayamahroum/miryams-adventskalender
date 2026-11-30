@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -10,25 +10,25 @@
     <meta name="robots" content="noindex, nofollow" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
-    <title>MIRI'S ADVENTSKALENDAR</title>
+    <title>MIRI'S ADVENTSKALENDER</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.v10.css" />
+    <link rel="stylesheet" href="./styles.v11.css" />
   </head>
   <body>
     <main class="poster">
       <header class="poster__head">
-        <h1 class="poster__title">MIRI'S ADVENTSKALENDAR</h1>
+        <h1 class="poster__title">MIRI'S ADVENTSKALENDER</h1>
         <button
           type="button"
           class="msg-btn"
           id="btn-message"
-          aria-label="Nachricht öffnen"
-          title="Nachricht"
+          aria-label="Open message"
+          title="Message"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
             <path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h15A2.5 2.5 0 0 1 22 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-11Zm2.1-.5 7.2 5.1a1.2 1.2 0 0 0 1.4 0L19.9 6H4.1Zm15.4 1.8-6.5 4.6a2.7 2.7 0 0 1-3 0L3.5 7.8V17.5c0 .55.45 1 1 1h15c.55 0 1-.45 1-1V7.8Z"/>
@@ -52,21 +52,21 @@
         type="button"
         class="sign__backdrop"
         id="welcome-close-bg"
-        aria-label="Schließen"
+        aria-label="Close"
       ></button>
       <div class="sign__board">
         <button
           type="button"
           class="sign__close"
           id="welcome-close"
-          aria-label="Schließen"
+          aria-label="Close"
         >
           ×
         </button>
-        <p class="sign__kicker">Nachricht</p>
+        <p class="sign__kicker">Message</p>
         <h2 class="sign__title" id="welcome-title"></h2>
         <p class="sign__body" id="welcome-body"></p>
-        <button type="button" class="sign__ok" id="welcome-ok">Los geht’s</button>
+        <button type="button" class="sign__ok" id="welcome-ok">Let's go</button>
       </div>
     </div>
 
@@ -82,21 +82,21 @@
         type="button"
         class="sheet__backdrop"
         id="sheet-close-bg"
-        aria-label="Schließen"
+        aria-label="Close"
       ></button>
       <div class="sheet__panel">
         <button
           type="button"
           class="sheet__close"
           id="sheet-close"
-          aria-label="Schließen"
+          aria-label="Close"
         >
           ×
         </button>
         <div class="sheet__hero" id="sheet-hero" hidden>
           <img id="sheet-img" class="sheet__img" src="" alt="" />
         </div>
-        <p class="sheet__day" id="sheet-day-label">Tag 1</p>
+        <p class="sheet__day" id="sheet-day-label">Day 1</p>
         <h2 id="sheet-title">Song</h2>
         <p class="sheet__note" id="sheet-note"></p>
         <div class="sheet__player">
@@ -119,13 +119,13 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          In Spotify öffnen
+          Open in Spotify
         </a>
       </div>
     </div>
 
     <div class="toast" id="toast" hidden role="status"></div>
 
-    <script type="module" src="./app.v10.js"></script>
+    <script type="module" src="./app.v11.js"></script>
   </body>
 </html>
