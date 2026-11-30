@@ -14,7 +14,7 @@ export const tiles = [
   { day: 12, src: "./tiles/day-12.jpg", fit: "cover", span: 1 },
   { day: 13, src: "./tiles/day-13.jpg", fit: "contain", span: 1 },
   { day: 14, src: "./tiles/day-14.jpg", fit: "cover", span: 2 },
-  { day: 15, src: "./tiles/day-15.png", fit: "cover", span: 1 },
+  { day: 15, src: "./tiles/day-15.jpg", fit: "cover", span: 1 },
   { day: 16, src: "./tiles/day-16.jpg", fit: "cover", span: 1 },
   { day: 17, src: "./tiles/day-17.jpg", fit: "cover", span: 1 },
   { day: 18, src: "./tiles/day-18.jpg", fit: "cover", span: 2 },
