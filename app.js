@@ -3,11 +3,12 @@ import {
   ADVENT_YEAR,
   PREVIEW_AS_DAY,
   PREVIEW_UNLOCK_ALL,
+  TOTAL_DAYS,
   WELCOME,
-} from "./songs.v21.js";
-import { tiles } from "./tiles.v21.js";
+} from "./songs.v22.js";
+import { tiles } from "./tiles.v22.js";
 
-const STORAGE_KEY = `sister-advent-opened-${ADVENT_YEAR}-v3`;
+const STORAGE_KEY = `sister-advent-opened-${ADVENT_YEAR}-v4`;
 const WELCOME_SEEN_KEY = `miri-advent-welcome-seen-${ADVENT_YEAR}`;
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -96,7 +97,7 @@ function saveOpened(set) {
   );
 }
 
-let opened = loadOpened();
+const opened = PREVIEW_UNLOCK_ALL ? new Set() : loadOpened();
 
 function songFor(day) {
   return songs.find((s) => s.day === day) || {
@@ -311,7 +312,7 @@ function onDoorClick(day, btn, state) {
       btn.classList.remove("door--revealing");
       btn.classList.add("door--revealed");
       openSheet(day);
-    }, 580);
+    }, 320);
     return;
   }
 
