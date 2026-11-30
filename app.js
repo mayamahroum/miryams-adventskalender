@@ -127,25 +127,27 @@ function renderDoors() {
     btn.dataset.day = String(day);
 
     if (tile.span === 2) btn.classList.add("door--span2");
-    btn.classList.add(tile.fit === "cover" ? "door--cover" : "door--contain");
     if (!tile.src) btn.classList.add("door--empty");
-
     if (!unlocked) btn.classList.add("door--locked");
     else if (state === "today") btn.classList.add("door--today");
     if (unlocked) btn.classList.add("door--opened");
 
-    const media = document.createElement("span");
-    media.className = "door__media";
-    // Always show art (even on locked days) — no overlay
+    // Image keeps its natural aspect ratio; border is on the img itself
     if (tile.src) {
       const img = document.createElement("img");
+      img.className = "door__img";
       img.src = tile.src;
       img.alt = "";
       img.loading = "eager";
       img.draggable = false;
-      media.appendChild(img);
+      btn.appendChild(img);
+    } else {
+      const ph = document.createElement("span");
+      ph.className = "door__ph";
+      ph.textContent = "✦";
+      ph.setAttribute("aria-hidden", "true");
+      btn.appendChild(ph);
     }
-    btn.appendChild(media);
 
     const num = document.createElement("span");
     num.className = "door__num";

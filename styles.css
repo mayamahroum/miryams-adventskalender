@@ -29,7 +29,6 @@ body {
 
 body {
   min-height: 100dvh;
-  /* subtle printed-paper grain */
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
   background-color: var(--pink);
   background-blend-mode: soft-light;
@@ -62,7 +61,7 @@ img {
 }
 
 .poster__sub {
-  margin: 0.35rem 0 1.15rem;
+  margin: 0.35rem 0 1.1rem;
   text-align: center;
   font-size: 0.95rem;
   font-weight: 500;
@@ -70,83 +69,23 @@ img {
   opacity: 0.75;
 }
 
-/* Scalloped outer frame — February poster vibe */
-.scallop {
-  position: relative;
-  padding: 11px 10px 12px;
-  background: var(--ink);
-  border-radius: 8px;
-}
-
-.scallop::before,
-.scallop::after {
-  content: "";
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  height: 14px;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at 12px 0,
-    var(--pink) 10px,
-    var(--ink) 10.5px,
-    var(--ink) 12px,
-    transparent 12.5px
-  );
-  background-size: 24px 14px;
-  background-repeat: repeat-x;
-  z-index: 2;
-}
-
-.scallop::before {
-  top: -1px;
-  background: radial-gradient(
-    circle at 12px 14px,
-    transparent 10px,
-    var(--ink) 10.5px
-  );
-  background-size: 24px 14px;
-  background-repeat: repeat-x;
-}
-
-.scallop::after {
-  bottom: -1px;
-  background: radial-gradient(
-    circle at 12px 0,
-    transparent 10px,
-    var(--ink) 10.5px
-  );
-  background-size: 24px 14px;
-  background-repeat: repeat-x;
-}
-
-.scallop__inner {
-  position: relative;
-  z-index: 1;
-  background: var(--pink);
-  border: var(--border) solid var(--ink);
-  overflow: hidden;
-}
-
-/* 3-col grid: spaced tiles, each with its own ink border */
+/* 3-col collage — gap between images, no outer frame */
 .door-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.55rem;
-  padding: 0.65rem;
-  background: var(--pink);
+  gap: 0.65rem;
+  align-items: start;
 }
 
 .door {
   position: relative;
-  aspect-ratio: 1;
+  display: block;
+  width: 100%;
   margin: 0;
-  padding: 0.35rem;
-  border: var(--border) solid var(--ink);
-  border-radius: 0.35rem;
-  background: var(--pink);
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: pointer;
-  overflow: hidden;
   font: inherit;
   color: var(--ink);
   -webkit-tap-highlight-color: transparent;
@@ -154,75 +93,59 @@ img {
 
 .door:focus-visible {
   outline: 3px solid #fff;
-  outline-offset: 2px;
-  z-index: 2;
+  outline-offset: 3px;
 }
 
 .door--span2 {
   grid-column: span 2;
-  aspect-ratio: 2 / 1;
 }
 
 .door--locked {
   cursor: not-allowed;
 }
 
-.door--today .door__num {
-  background: var(--ink);
-  color: var(--pink);
+/* Border stuck to the image pixels — no crop, natural aspect ratio */
+.door__img {
+  width: 100%;
+  height: auto;
+  vertical-align: top;
+  border: var(--border) solid var(--ink);
+  background: var(--pink);
 }
 
-.door__media {
-  position: absolute;
-  inset: 0.35rem;
+.door--empty .door__ph {
+  width: 100%;
+  aspect-ratio: 1;
+  border: var(--border) solid var(--ink);
+  background: var(--pink-deep);
   display: grid;
   place-items: center;
-  background: transparent;
-}
-
-.door__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-}
-
-/* Nearly-fill without hard crop: tiny overscan only when marked cover */
-.door--cover .door__media img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-  transform: scale(1.04);
-}
-
-.door--empty .door__media {
-  background:
-    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), transparent 45%),
-    var(--pink-deep);
-  border-radius: 0.2rem;
-}
-
-.door--empty .door__media::before {
-  content: "✦";
-  font-size: 1.6rem;
-  opacity: 0.55;
+  font-size: 1.4rem;
+  opacity: 0.7;
 }
 
 .door__num {
   position: absolute;
-  top: 0.3rem;
-  left: 0.35rem;
-  z-index: 3;
+  top: 0.4rem;
+  left: 0.45rem;
+  z-index: 2;
   font-size: 0.85rem;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.02em;
   color: var(--ink);
   pointer-events: none;
   text-shadow:
     0 0 3px var(--pink),
     0 0 6px var(--pink),
     1px 1px 0 var(--pink);
+}
+
+.door--today .door__num {
+  background: var(--ink);
+  color: var(--pink);
+  text-shadow: none;
+  padding: 0.15rem 0.3rem;
+  border-radius: 0.25rem;
 }
 
 .door.door--pop {
@@ -356,11 +279,4 @@ img {
   font-size: 0.9rem;
   text-align: center;
   box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.15);
-}
-
-@media (min-width: 480px) {
-  .poster {
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
-  }
 }
