@@ -286,54 +286,64 @@ img {
   }
 }
 
-/* Day reveal — full image visible, then song */
+/* Day reveal — outer sheet scrolls (iOS-friendly) */
 .sheet {
   position: fixed;
   inset: 0;
   z-index: 40;
-  display: grid;
-  align-items: stretch;
+  display: block;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  background: rgba(17, 17, 17, 0.5);
 }
 
 .sheet__backdrop {
   position: absolute;
   inset: 0;
   border: 0;
-  background: rgba(17, 17, 17, 0.5);
+  background: transparent;
   cursor: pointer;
+  /* sit behind panel; taps above panel still close */
+  z-index: 0;
 }
 
 .sheet__panel {
   position: relative;
   z-index: 1;
   width: min(100%, 28rem);
-  margin: 0 auto;
-  padding: 0 0 calc(1.25rem + var(--safe-b));
+  margin: 8dvh auto 0;
+  padding: 0 0 calc(2rem + var(--safe-b));
   background: var(--paper);
   border: var(--border) solid var(--ink);
   border-bottom: 0;
   border-radius: 1.35rem 1.35rem 0 0;
   animation: sheet-up 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  max-height: 100dvh;
-  height: 100%;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
+  /* natural height — page scroll handles the rest */
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  touch-action: pan-y;
 }
 
 @keyframes sheet-up {
   from {
-    transform: translateY(100%);
+    transform: translateY(40px);
+    opacity: 0.6;
   }
   to {
     transform: none;
+    opacity: 1;
   }
 }
 
 .sheet__close {
-  position: absolute;
+  position: sticky;
   top: 0.65rem;
-  right: 0.65rem;
+  float: right;
+  margin: 0.65rem 0.65rem 0 0;
   z-index: 3;
   width: 2.4rem;
   height: 2.4rem;
@@ -349,10 +359,9 @@ img {
 }
 
 .sheet__hero {
+  clear: both;
   margin: 0;
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
+  display: block;
 }
 
 .sheet__img {
@@ -360,7 +369,8 @@ img {
   width: 100%;
   height: auto;
   max-width: 100%;
-  max-height: min(78dvh, 36rem);
+  /* no height cap — scroll to see the full picture */
+  max-height: none;
   object-fit: contain;
   object-position: center top;
   margin-inline: auto;
@@ -368,10 +378,12 @@ img {
   border-bottom: var(--border) solid var(--ink);
   background: var(--pink);
   border-radius: 1.2rem 1.2rem 0 0;
+  pointer-events: none; /* so swipes scroll the sheet, not the image */
 }
 
 .sheet__meta {
   padding: 0.9rem 1rem 0;
+  clear: both;
 }
 
 .sheet__day {
