@@ -59,30 +59,39 @@ img {
 
 .poster__title {
   margin: 0;
-  font-family: var(--font);
-  font-size: clamp(1.35rem, 5.8vw, 1.7rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  font-family: "Bebas Neue", var(--font), sans-serif;
+  font-size: clamp(2.1rem, 9.5vw, 2.85rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
   text-align: center;
+  text-transform: uppercase;
 }
 
 .msg-btn {
   flex-shrink: 0;
-  width: 2.35rem;
-  height: 2.35rem;
-  border: var(--border) solid var(--ink);
-  border-radius: 0.45rem;
-  background: #fff8f3;
-  font-size: 1.05rem;
+  width: auto;
+  height: auto;
+  padding: 0.15rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #e12424;
+  font-size: 1.85rem;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.12);
+  box-shadow: none;
 }
 
 .msg-btn:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.12);
+  transform: scale(0.94);
+  box-shadow: none;
+}
+
+.msg-btn svg {
+  display: block;
+  width: 1.85rem;
+  height: 1.85rem;
 }
 
 /* Welcome message sign */
