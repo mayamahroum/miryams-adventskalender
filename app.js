@@ -4,8 +4,8 @@ import {
   PREVIEW_AS_DAY,
   PREVIEW_UNLOCK_ALL,
   WELCOME,
-} from "./songs.v15.js";
-import { tiles } from "./tiles.v15.js";
+} from "./songs.v16.js";
+import { tiles } from "./tiles.v16.js";
 
 const STORAGE_KEY = `sister-advent-opened-${ADVENT_YEAR}`;
 const WELCOME_SEEN_KEY = `miri-advent-welcome-seen-${ADVENT_YEAR}`;

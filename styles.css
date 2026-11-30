@@ -325,10 +325,9 @@ img {
   border-bottom: 0;
   border-radius: 1.35rem 1.35rem 0 0;
   animation: sheet-up 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  /* natural height — page scroll handles the rest */
   height: auto;
   max-height: none;
-  overflow: visible;
+  overflow: hidden; /* clip image to rounded top — no gap */
   touch-action: pan-y;
 }
 
@@ -344,13 +343,14 @@ img {
 }
 
 .sheet__close {
-  position: sticky;
-  top: 0.65rem;
-  float: right;
-  margin: 0.65rem 0.65rem 0 0;
-  z-index: 3;
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  z-index: 5;
   width: 2.4rem;
   height: 2.4rem;
+  margin: 0;
+  float: none;
   border: 2px solid var(--ink);
   border-radius: 999px;
   background: var(--pink);
@@ -376,9 +376,10 @@ img {
 }
 
 .sheet__hero {
-  clear: both;
   margin: 0;
+  padding: 0;
   display: block;
+  line-height: 0; /* kill inline gap under/above image */
 }
 
 .sheet__img {
@@ -386,16 +387,16 @@ img {
   width: 100%;
   height: auto;
   max-width: 100%;
-  /* no height cap — scroll to see the full picture */
   max-height: none;
   object-fit: contain;
   object-position: center top;
-  margin-inline: auto;
+  margin: 0;
+  padding: 0;
   border: 0;
   border-bottom: var(--border) solid var(--ink);
   background: var(--pink);
-  border-radius: 1.2rem 1.2rem 0 0;
-  pointer-events: none; /* so swipes scroll the sheet, not the image */
+  border-radius: 0;
+  pointer-events: none;
 }
 
 .sheet__meta {
