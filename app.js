@@ -5,10 +5,10 @@ import {
   PREVIEW_UNLOCK_ALL,
   TOTAL_DAYS,
   WELCOME,
-} from "./songs.v22.js";
-import { tiles } from "./tiles.v22.js";
+} from "./songs.v23.js";
+import { tiles } from "./tiles.v23.js";
 
-const STORAGE_KEY = `sister-advent-opened-${ADVENT_YEAR}-v4`;
+const STORAGE_KEY = `sister-advent-opened-${ADVENT_YEAR}-v5`;
 const WELCOME_SEEN_KEY = `miri-advent-welcome-seen-${ADVENT_YEAR}`;
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -97,7 +97,7 @@ function saveOpened(set) {
   );
 }
 
-const opened = PREVIEW_UNLOCK_ALL ? new Set() : loadOpened();
+const opened = loadOpened();
 
 function songFor(day) {
   return songs.find((s) => s.day === day) || {
@@ -224,7 +224,7 @@ function renderDoors() {
     const state = doorState(day, today);
     const tile = tileFor(day);
     const unlocked = state !== "locked";
-    const isRevealed = opened.has(day);
+    const isRevealed = state === "past" || opened.has(day);
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "door";
@@ -235,7 +235,10 @@ function renderDoors() {
     if (!tile.src) btn.classList.add("door--empty");
     if (!unlocked) btn.classList.add("door--locked");
     else if (state === "today") btn.classList.add("door--today");
-    if (isRevealed) {
+    // Past days stay clear; future stay blurred; today clears after first open
+    if (state === "locked") {
+      btn.classList.add("door--blurred");
+    } else if (isRevealed || state === "past") {
       btn.classList.add("door--revealed", "door--opened");
     } else {
       btn.classList.add("door--blurred");
@@ -301,11 +304,13 @@ function onDoorClick(day, btn, state) {
     return;
   }
 
-  const firstOpen = !opened.has(day);
+  // Past doors are already clear — open content immediately.
+  // Today’s first open: short unblur, then sheet.
+  const alreadyClear = state === "past" || opened.has(day);
   opened.add(day);
   saveOpened(opened);
 
-  if (firstOpen) {
+  if (!alreadyClear) {
     btn.classList.remove("door--blurred");
     btn.classList.add("door--revealing", "door--opened");
     window.setTimeout(() => {
